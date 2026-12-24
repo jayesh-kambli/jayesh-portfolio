@@ -1,0 +1,6 @@
+{
+  // Cloudflare Workers: serve the public folder as a static site
+  "name": "jayesh-portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}

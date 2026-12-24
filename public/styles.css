@@ -111,7 +111,7 @@ input[type=range]{width:100%;height:1.75rem;margin:0;accent-color:var(--board)}
 }
 @media (min-width:561px) and (max-width:820px){.side{grid-template-columns:1fr 1fr}}
 @media (max-width:460px){
-  .overs{grid-template-columns:repeat(9,minmax(0,1fr))}
+  .overs{grid-template-columns:repeat(6,minmax(0,1fr))}
   .score{gap:1rem}
   .total{font-size:4rem}
   .board{padding:1.25rem}
@@ -125,3 +125,11 @@ input[type=range]{width:100%;height:1.75rem;margin:0;accent-color:var(--board)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.said.fresh span{animation:none}}
 @media (max-width:960px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:821px) and (max-width:1100px){.overs{grid-template-columns:repeat(9,minmax(0,1fr))}}
+/* Finger-sized targets on touch screens */
+@media (pointer:coarse),(max-width:820px){
+  .top nav a,.links a,.actions a:not(.button){display:inline-flex;align-items:center;min-height:2.75rem}
+  .links{row-gap:0}
+  select,.questions button{min-height:2.75rem}
+  input[type=range]{height:2.75rem}
+}
