@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jayesh Kambli, AI and backend developer</title>
+<meta name="description" content="Jayesh Kambli builds RAG chatbots, machine learning models and data backends with Python and SQL. Based in Goa, India.">
+<meta property="og:title" content="Jayesh Kambli, AI and backend developer">
+<meta property="og:description" content="RAG chatbots, machine learning models and data backends, with the test results shown.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b8202b'/%3E%3Cpath d='M12 2q5 14 0 28M20 2q-5 14 0 28' stroke='%23fff' stroke-width='1.6' stroke-dasharray='2 2' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="name" href="#main">Jayesh Kambli</a>
+  <nav aria-label="Main"><a href="#experience">Experience</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div class="intro">
+      <h1>I’m Jayesh.<br>I build AI systems and test what they say.</h1>
+      <p>I work in Python and SQL on RAG chatbots, machine learning models and the backends behind them. I’m a BCA graduate in Goa, India, looking for an AI or backend role.</p>
+      <p class="actions"><a class="button" href="mailto:jaykambli4465@gmail.com">Email me</a><a href="https://github.com/jayesh-kambli">See my code on GitHub</a></p>
+    </div>
+    <div class="interview">
+      <h2>Interview me</h2>
+      <div class="answer" id="answer" aria-live="polite">
+        <p class="said">I build RAG chatbots, machine learning models and the backends behind them, mostly in Python and SQL.</p>
+        <p class="source">Source: <a href="#projects">my projects</a></p>
+      </div>
+      <div class="questions" id="questions" role="group" aria-label="Pick a question"></div>
+    </div>
+  </section>
+
+  <section id="experience" class="profile">
+    <div class="wrap profile-grid">
+      <div>
+        <h2>Experience</h2>
+        <article class="job main-job">
+          <h3>Data Science Intern, Nurallyze Tech LLP</h3>
+          <p class="when">Dec 2024 to May 2025, 6 months</p>
+          <ul>
+            <li>Contributed to machine learning models for credit underwriting, collections and risk monitoring.</li>
+            <li>Built and improved RAG pipelines and customer support chatbots.</li>
+            <li>Designed prompts, evaluations and guardrails to keep AI answers accurate and safe.</li>
+            <li>Automated recurring data workflows and scoring pipelines.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <h3>Freelance website developer</h3>
+          <p>Built websites with booking and enquiry flows for a resort, a homestay and a villa, and improved them using guest feedback.</p>
+        </article>
+        <article class="job">
+          <h3>Minecraft plugin developer</h3>
+          <p>My plugins are used on more than 20 live servers. <a href="https://builtbybit.com/resources/order-auction-gui-plugin.82221/">See one on BuiltByBit</a></p>
+        </article>
+        <article class="job">
+          <h3>Home server in Goa</h3>
+          <p>I host my own apps with Dokploy behind secure tunnels, and deploy them straight from GitHub.</p>
+        </article>
+      </div>
+      <div class="side">
+        <section id="education" aria-labelledby="edu">
+          <h2 id="edu">Education</h2>
+          <article class="job">
+            <h3>BCA</h3>
+            <p>Don Bosco College, Goa University</p>
+            <p class="when">2024, CGPA 7.67 out of 10</p>
+          </article>
+          <article class="job">
+            <h3>Full Stack Web Development</h3>
+            <p><a href="https://www.crio.do/learn/portfolio/jaykambli4465/">Crio.do</a></p>
+            <p class="when">2024 to 2025</p>
+          </article>
+          <article class="job">
+            <h3>Data Science Professional Track</h3>
+            <p>AccioJob</p>
+            <p class="when">2025 to 2026</p>
+          </article>
+        </section>
+        <section aria-labelledby="skills">
+          <h2 id="skills">Skills</h2>
+          <dl class="skills">
+            <dt>Languages</dt><dd>Python, SQL, JavaScript, C, C++, Java</dd>
+            <dt>AI</dt><dd>RAG, LangChain agents, ChromaDB, OpenAI API</dd>
+            <dt>Machine learning</dt><dd>scikit-learn, XGBoost, CatBoost</dd>
+            <dt>Data</dt><dd>PostgreSQL, MySQL, pandas, Power BI, Excel</dd>
+            <dt>Deployment</dt><dd>Docker, Dokploy, Git, Streamlit</dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <div id="projects" class="wrap projects">
+    <section class="project" aria-labelledby="p1">
+      <div class="project-text">
+        <h2 id="p1">IPL RAG chatbot</h2>
+        <p>It answers cricket questions from one IPL document and shows the source text under each answer, so you can check it.</p>
+        <p>The document is split into 177 chunks and stored in ChromaDB. A LangChain agent searches those chunks, uses a calculator when it needs one, then writes the answer.</p>
+        <p class="stack">Python, LangChain, ChromaDB, OpenAI API, Streamlit</p>
+        <p class="links"><a href="https://rag-pipeline-jayesh27.streamlit.app">Open the chatbot</a><a href="https://github.com/jayesh-kambli/rag-pipeline">View code</a></p>
+      </div>
+      <div class="board">
+        <div class="score">
+          <p class="total" role="img" aria-label="33 correct, 3 wrong"><span id="runs">33</span><i>/</i><span id="wickets">3</span></p>
+          <p>36 test questions. 1 is a correct answer, W is a miss. Pick one to see what the bot said.</p>
+        </div>
+        <div class="overs" id="overs" role="group" aria-label="Test questions"></div>
+        <div class="ball-detail" id="detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="project" aria-labelledby="p2">
+      <div class="project-text">
+        <h2 id="p2">Student score predictor</h2>
+        <p>The pipeline trains seven algorithms, tunes them and keeps the one that scores best. Plain linear regression won. On 200 students it hadn’t trained on, it was off by 4.2 marks on average (R² 0.88).</p>
+        <p>The form uses that trained model, running in your browser. Load a real test student to compare its guess with their actual score.</p>
+        <p class="stack">Python, scikit-learn, XGBoost, CatBoost, Docker</p>
+        <p class="links"><a href="https://student-predictor-jayesh27.streamlit.app">Open the app</a><a href="https://github.com/jayesh-kambli/student-predictor">View code</a></p>
+      </div>
+      <form class="predictor" id="predictor" aria-label="Predict a maths score">
+        <div class="result"><output id="prediction" for="reading_score writing_score"></output><p id="actual"></p></div>
+        <div class="fields" id="fields"></div>
+        <button type="button" class="button" id="student">Load a real test student</button>
+      </form>
+    </section>
+
+    <section class="project wide" aria-labelledby="p3">
+      <div class="project-text">
+        <h2 id="p3">RetailMart analytics</h2>
+        <p>A PostgreSQL backend with more than 25 views and 10 materialized views. It checks the data for problems first, then exports each KPI as JSON to a 10-tab dashboard.</p>
+        <p class="stack">PostgreSQL, SQL, JavaScript</p>
+        <p class="links"><a href="https://retailmart.jayesh27.cloud">Open the dashboard</a><a href="https://github.com/jayesh-kambli/retailmart-analytics">View code</a></p>
+      </div>
+      <a class="shot" href="https://retailmart.jayesh27.cloud"><img src="assets/retailmart.webp" width="1920" height="1140" loading="lazy" alt="RetailMart dashboard showing revenue, orders, customers and a revenue trend chart"></a>
+    </section>
+
+    <section class="project wide" aria-labelledby="p4">
+      <div class="project-text">
+        <h2 id="p4">Dataset Explorer</h2>
+        <p>Upload a CSV and get its quality report, statistics and charts. The AI suggests which KPIs matter, and pandas calculates them, so the numbers come from your data.</p>
+        <p class="stack">Python, pandas, Streamlit, OpenAI API</p>
+        <p class="links"><a href="https://python-eda.streamlit.app">Open the app</a><a href="https://github.com/jayesh-kambli/python-eda">View code</a></p>
+      </div>
+      <a class="shot" href="https://python-eda.streamlit.app"><img src="assets/explorer.webp" width="1920" height="1140" loading="lazy" alt="Dataset Explorer showing a correlation heatmap for a sample retail dataset"></a>
+    </section>
+    <p class="note">The chatbot, predictor and Dataset Explorer run on free hosting. If one is asleep, choose “get this app back up” and give it a minute.</p>
+  </div>
+
+</main>
+
+<footer id="contact" class="contact">
+  <div class="wrap">
+    <h2>Hiring for AI or backend work?</h2>
+    <p><a class="mail" href="mailto:jaykambli4465@gmail.com">jaykambli4465@gmail.com</a></p>
+    <p class="links"><a href="https://linkedin.com/in/jayesh-kambli">LinkedIn</a><a href="https://github.com/jayesh-kambli">GitHub</a></p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
