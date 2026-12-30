@@ -99,19 +99,16 @@
   <div id="projects" class="wrap projects">
     <section class="project" aria-labelledby="p1">
       <div class="project-text">
-        <h2 id="p1">IPL RAG chatbot</h2>
-        <p>It answers cricket questions from one IPL document and shows the source text under each answer, so you can check it.</p>
-        <p>The document is split into 177 chunks and stored in ChromaDB. A LangChain agent searches those chunks, uses a calculator when it needs one, then writes the answer.</p>
-        <p class="stack">Python, LangChain, ChromaDB, OpenAI API, Streamlit</p>
-        <p class="links"><a href="https://rag-pipeline-jayesh27.streamlit.app">Open the chatbot</a><a href="https://github.com/jayesh-kambli/rag-pipeline">View code</a></p>
+        <h2 id="p1">Third Umpire</h2>
+        <p>An IPL chatbot that decides how to answer before it searches. A router reads each message and picks one of four routes: reply directly, use the chat, search the document, or use both.</p>
+        <p>When a follow-up says “they”, it uses the chat to rewrite the question, then searches. Document answers come with their source text, so you can check them.</p>
+        <p class="stack">Python, OpenAI API, ChromaDB, BM25, Streamlit</p>
+        <p class="links"><a href="https://ask-third-umpire.streamlit.app">Open the chatbot</a><a href="https://github.com/jayesh-kambli/conversational-rag-with-routing">View code</a></p>
       </div>
       <div class="board">
-        <div class="score">
-          <p class="total" role="img" aria-label="33 correct, 3 wrong"><span id="runs">33</span><i>/</i><span id="wickets">3</span></p>
-          <p>36 test questions. 1 is a correct answer, W is a miss. Pick one to see what the bot said.</p>
-        </div>
-        <div class="overs" id="overs" role="group" aria-label="Test questions"></div>
-        <div class="ball-detail" id="detail" aria-live="polite"></div>
+        <p class="board-intro">Real messages from the live app. Pick one to see the route it took.</p>
+        <div class="routes" id="routes" role="group" aria-label="Messages sent to the chatbot"></div>
+        <div class="route-detail" id="detail" aria-live="polite"></div>
       </div>
     </section>
 

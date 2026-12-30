@@ -45,28 +45,15 @@ h1{font-size:clamp(2.35rem,5vw,4rem);font-weight:750;font-stretch:118%;letter-sp
 
 .board{background:var(--board);color:var(--chalk);border-radius:6px;padding:1.75rem;display:grid;gap:1.5rem}
 .board :focus-visible{outline-color:#fff}
-.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.5rem;align-items:center}
-.total{display:flex;align-items:baseline;font-weight:700;font-stretch:68%;font-size:5rem;line-height:.85;font-variant-numeric:tabular-nums}
-.total i{font-style:normal;font-weight:400;opacity:.55;margin-inline:.04em}
-.total span:first-child{min-width:2ch;text-align:right}
-.score p:last-child{line-height:1.45}
-.overs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.45rem}
-.ball{aspect-ratio:1;width:100%;padding:0;border:0;border-radius:50%;background:var(--board-deep);color:var(--chalk);font:600 1rem/1 Archivo,sans-serif;cursor:pointer}
-.ball.waiting{color:transparent;background:var(--board-deep);box-shadow:none!important}
-.ball.landed{animation:land .28s ease-out}
-.ball.miss.landed{animation:wicket .5s ease-out}
-@keyframes land{from{transform:translateY(-.6rem) scale(.7)}}
-@keyframes wicket{0%{transform:scale(.6)}45%{transform:scale(1.28)}}
-.ball:hover{background:#0a281b}
-.ball.miss:not(.waiting){background:var(--ball);color:#fff}
-.ball.miss:not(.waiting):hover{background:#94161f}
-.ball[aria-pressed=true]{box-shadow:0 0 0 2px var(--board),0 0 0 4px #fff}
-.ball-detail{background:#fff;color:var(--ink);border-radius:6px;padding:1.1rem 1.25rem;display:grid}
-.ball-detail>div{grid-area:1/1}
-.ball-detail .q{font-weight:700}
-.ball-detail .verdict{color:var(--soft)}
-.ball-detail .miss-text{color:var(--ball);font-weight:600}
-.ball-detail .a{overflow-wrap:anywhere}
+.board-intro{line-height:1.45}
+.routes{display:grid;gap:.5rem}
+.routes button{font:600 1rem/1.3 Archivo,system-ui,sans-serif;text-align:left;color:var(--chalk);background:var(--board-deep);border:0;border-radius:6px;padding:.8rem 1rem;cursor:pointer}
+.routes button:hover{background:#0a281b}
+.routes button[aria-pressed=true]{background:var(--chalk);color:var(--ink)}
+.route-detail{background:#fff;color:var(--ink);border-radius:6px;padding:1.1rem 1.25rem;display:grid}
+.route-detail>div{grid-area:1/1}
+.route-name{font-size:1.375rem;font-weight:700;font-stretch:112%;color:var(--ball)}
+.why{color:var(--soft);margin-block:.25rem .75rem}
 
 .projects{padding-block:0 4rem}
 .project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2rem 4rem;padding-block:4rem;border-bottom:1px solid var(--line);align-items:start}
@@ -111,9 +98,6 @@ input[type=range]{width:100%;height:1.75rem;margin:0;accent-color:var(--board)}
 }
 @media (min-width:561px) and (max-width:820px){.side{grid-template-columns:1fr 1fr}}
 @media (max-width:460px){
-  .overs{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .score{gap:1rem}
-  .total{font-size:4rem}
   .board{padding:1.25rem}
   .fields{grid-template-columns:minmax(0,1fr)}
   .predictor,.main-job{padding:1.25rem}
@@ -125,11 +109,10 @@ input[type=range]{width:100%;height:1.75rem;margin:0;accent-color:var(--board)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.said.fresh span{animation:none}}
 @media (max-width:960px){.hero{grid-template-columns:minmax(0,1fr)}}
-@media (min-width:821px) and (max-width:1100px){.overs{grid-template-columns:repeat(9,minmax(0,1fr))}}
 /* Finger-sized targets on touch screens */
 @media (pointer:coarse),(max-width:820px){
   .top nav a,.links a,.actions a:not(.button){display:inline-flex;align-items:center;min-height:2.75rem}
   .links{row-gap:0}
-  select,.questions button{min-height:2.75rem}
+  select,.questions button,.routes button{min-height:2.75rem}
   input[type=range]{height:2.75rem}
 }

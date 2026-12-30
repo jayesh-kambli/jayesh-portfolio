@@ -1,12 +1,10 @@
-// Scoreboard: 36 real test questions
-const NOTES = {
-  1: "The search found the right text, but the model didn’t use it. The answer is 2008.",
-  12: "The search didn’t return the right part of the document.",
-  35: "True, but it isn’t in the document. The bot should have declined.",
-  36: "Correct: it declined. I scored this one by hand.",
-};
-const overs = document.getElementById("overs");
-const detail = document.getElementById("detail");
+// Router demo: real messages and answers from the live app (Dec 2026)
+const ROUTES = [
+  { q: "Hello", route: "Direct", why: "It’s a greeting, so the bot replies without searching.", a: "Hello! How can I help you today?" },
+  { q: "Tell me about Mumbai Indians", route: "Search", why: "The question is clear on its own, so the bot searches the document.", a: "Mumbai Indians are an IPL team. The context associates them with title-winning seasons in 2013, 2015, 2017, 2019 and 2020. …" },
+  { q: "How many titles have they won?", route: "Chat history", why: "The answer is already in the chat, so the bot doesn’t search again.", a: "Mumbai Indians have won five IPL titles: 2013, 2015, 2017, 2019 and 2020." },
+  { q: "Who did they beat in the 2020 final?", route: "Both", why: "The chat explains who “they” are. The bot rewrites the question, then searches the document.", a: "Mumbai Indians beat Delhi Capitals in the 2020 IPL final." },
+];
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -19,7 +17,7 @@ function el(tag, className, text) {
 const INTERVIEW = [
   { q: "What do you build?", a: "I build RAG chatbots, machine learning models and the backends behind them, mostly in Python and SQL.", source: "my projects", link: "#projects" },
   { q: "What experience do you have?", a: "Six months as a Data Science Intern at Nurallyze Tech, plus freelance websites for a resort, a homestay and a villa.", source: "my experience", link: "#experience" },
-  { q: "Can I trust your chatbot?", a: "Check it yourself. It got 33 of 36 test questions right, and I show the three it missed.", source: "the test scoreboard", link: "#projects" },
+  { q: "How is your chatbot different?", a: "It thinks before it searches. A router picks one of four routes for each message, so a simple hello doesn’t search the document.", source: "the routing demo", link: "#projects" },
   { q: "What role do you want?", a: "An AI or backend role with hard problems to solve. I want to become a very good machine learning developer.", source: "me, by email", link: "mailto:jaykambli4465@gmail.com" },
 ];
 function spokenAnswer(item) {
@@ -61,101 +59,32 @@ INTERVIEW.forEach((item, index) => {
   questions.append(button);
 });
 
-function result(item) {
+const routes = document.getElementById("routes");
+const detail = document.getElementById("detail");
+function routeAnswer(item) {
   const box = el("div");
-  const fallback = item.type === "out_of_scope" ? "Correct: the answer isn’t in the document, so it declined." : "Correct.";
-  box.append(
-    el("p", "q", item.q),
-    el("p", "a", `“${item.a}”`),
-    el("p", item.ok ? "verdict" : "verdict miss-text", NOTES[item.n] || fallback));
+  box.append(el("p", "route-name", `Route: ${item.route}`), el("p", "why", item.why), el("p", "a", `“${item.a}”`));
   return box;
 }
-
 // Invisible copies keep the box as tall as the longest answer, so it never resizes
-EVAL.forEach((item) => {
-  const spacer = result(item);
+ROUTES.forEach((item) => {
+  const spacer = routeAnswer(item);
   spacer.className = "spacer";
   spacer.setAttribute("aria-hidden", "true");
   detail.append(spacer);
 });
 detail.prepend(el("div"));
-
-function showBall(item) {
-  overs.querySelectorAll(".ball").forEach((b) =>
-    b.setAttribute("aria-pressed", String(Number(b.dataset.n) === item.n)));
-  detail.firstElementChild.replaceWith(result(item));
+function showRoute(index) {
+  [...routes.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === index)));
+  detail.firstElementChild.replaceWith(routeAnswer(ROUTES[index]));
 }
-
-EVAL.forEach((item) => {
-  const ball = el("button", item.ok ? "ball" : "ball miss", item.ok ? "1" : "W");
-  ball.type = "button";
-  ball.dataset.n = item.n;
-  ball.setAttribute("aria-label", `Question ${item.n}, ${item.ok ? "correct" : "missed"}: ${item.q}`);
-  ball.addEventListener("click", () => showBall(item));
-  overs.append(ball);
+ROUTES.forEach((item, index) => {
+  const button = el("button", "", item.q);
+  button.type = "button";
+  button.addEventListener("click", () => showRoute(index));
+  routes.append(button);
 });
-showBall(EVAL[34]);
-
-// Play the innings once, when the scoreboard comes into view
-function setUpInnings() {
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (still || !("IntersectionObserver" in window)) return;
-  const PACE = 75; // milliseconds per ball
-  const PAUSE = 350; // extra beat after a wicket
-  const runs = document.getElementById("runs");
-  const wickets = document.getElementById("wickets");
-  const balls = [...overs.querySelectorAll(".ball")];
-  let clock = 0;
-  const landsAt = EVAL.map((item) => {
-    const time = clock;
-    clock += PACE + (item.ok ? 0 : PAUSE);
-    return time;
-  });
-  let bowled = 0;
-  let started = 0;
-  let done = false;
-
-  function score() {
-    const right = EVAL.slice(0, bowled).filter((item) => item.ok).length;
-    runs.textContent = right;
-    wickets.textContent = bowled - right;
-  }
-  function bowlUntil(time) {
-    while (bowled < balls.length && landsAt[bowled] <= time) {
-      balls[bowled].classList.remove("waiting");
-      balls[bowled].classList.add("landed");
-      bowled += 1;
-    }
-    score();
-  }
-  function finish() {
-    if (done) return;
-    done = true;
-    observer.disconnect();
-    bowlUntil(Infinity);
-  }
-  function frame(now) {
-    if (done) return;
-    started = started || now;
-    bowlUntil(now - started);
-    if (bowled < balls.length) requestAnimationFrame(frame);
-    else done = true;
-  }
-  const observer = new IntersectionObserver((entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    observer.disconnect();
-    requestAnimationFrame(frame);
-  }, { threshold: 0.4 });
-
-  balls.forEach((ball) => ball.classList.add("waiting"));
-  score();
-  observer.observe(overs);
-  // Picking a ball or printing skips straight to the final score
-  overs.addEventListener("click", finish);
-  overs.addEventListener("focusin", finish);
-  window.addEventListener("beforeprint", finish);
-}
-setUpInnings();
+showRoute(3);
 
 // Predictor: the trained linear regression, calculated in the browser
 const LABELS = {
